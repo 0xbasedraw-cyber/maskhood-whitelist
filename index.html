@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MASK HOOD — GTD Whitelist Portal</title>
+  <title>MASK HOOD — GTD &amp; FCFS Whitelist Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -149,6 +149,22 @@
     }
     .task-box p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
 
+    .checker-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .checker-bar input { flex: 1; min-width: 240px; }
+
+    .tier-boxes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .tier-box {
+      padding: 18px; border-radius: 16px;
+      background: rgba(7, 10, 5, 0.78); border: 1px solid rgba(204, 255, 0, 0.2);
+    }
+    .tier-box.active {
+      border-color: var(--lime);
+      background: linear-gradient(145deg, rgba(204, 255, 0, 0.16), rgba(14, 19, 11, 0.94));
+      box-shadow: 0 0 24px rgba(204, 255, 0, 0.22);
+    }
+    .tier-title { font-family: 'Syne', sans-serif; font-size: 18px; color: var(--lime); margin-bottom: 6px; }
+    .tier-desc { font-size: 13px; color: var(--muted); }
+
     .cm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
     .cm-btn {
       display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
@@ -162,15 +178,12 @@
     .cm-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
     .cm-cta { font-size: 13px; color: var(--muted); }
 
-    .checker-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-    .checker-bar input { flex: 1; min-width: 240px; }
-
     .status-msg { margin-top: 14px; font-size: 14px; font-weight: 600; }
     .ok { color: var(--lime); }
     .err { color: var(--danger); }
 
     @media (max-width: 820px) {
-      .hero, .cm-grid, .thesis-grid { grid-template-columns: 1fr; }
+      .hero, .cm-grid, .thesis-grid, .tier-boxes { grid-template-columns: 1fr; }
       .thesis-box.featured { grid-column: auto; }
       .hero { padding: 26px 20px; }
       .stepper { grid-template-columns: 1fr; }
@@ -195,10 +208,10 @@
 
     <section class="hero" id="heroSection">
       <div>
-        <div class="tag">GUARANTEED WHITELIST PORTAL</div>
+        <div class="tag">GUARANTEED &amp; FCFS WHITELIST PORTAL</div>
         <h1>UNMASK THE <span class="accent">HOOD</span>.<br />CLAIM YOUR GTD.</h1>
         <p>
-          An exclusive 1,222-supply 3D mask collection built as a sovereign wallet identity, a gateway to high-tier collabs and giveaways, and the required pass for our upcoming Robinhood-network physical mask marketplace.
+          An exclusive 1,331-supply 3D mask collection built as a sovereign wallet identity, a gateway to high-tier collabs and giveaways, and the required pass for our upcoming Robinhood-network physical mask marketplace.
         </p>
         <div class="cta-row">
           <button class="btn btn-lime" onclick="openGtdPortal()">Join Now</button>
@@ -207,9 +220,9 @@
           <a class="btn btn-outline" href="#cmSection">Contact CM</a>
         </div>
         <div class="stats">
-          <div class="stat"><span>Total Supply</span><strong id="supplyStat">1,222</strong></div>
+          <div class="stat"><span>Total Supply</span><strong id="supplyStat">1,331</strong></div>
           <div class="stat"><span>Mint Date</span><strong id="mintDateStat">TBA</strong></div>
-          <div class="stat"><span>Tier</span><strong>GTD</strong></div>
+          <div class="stat"><span>Allocation</span><strong>GTD / FCFS</strong></div>
         </div>
       </div>
 
@@ -307,15 +320,26 @@
 
     <section class="card" id="checkerCard">
       <div class="tag" style="margin-bottom:10px;">WINNER VERIFICATION</div>
-      <h2>GTD Wallet Checker</h2>
+      <h2>GTD &amp; FCFS Wallet Checker</h2>
       <p style="color:var(--muted); margin-top:6px;">
-        Paste your EVM address below to verify whether your wallet is selected for GTD minting.
+        Paste your EVM address below to check whether your wallet is selected for <strong>GTD (Guaranteed)</strong> or <strong>FCFS (First-Come, First-Served)</strong>.
       </p>
       <div class="checker-bar">
         <input type="text" id="checkInput" placeholder="Enter EVM wallet (0x...)" />
         <button class="btn btn-lime" type="button" onclick="verifyWallet()">Wallet Check</button>
       </div>
       <div class="status-msg" id="checkStatus"></div>
+
+      <div class="tier-boxes">
+        <div class="tier-box" id="gtdBox">
+          <div class="tier-title">GTD Box (Guaranteed)</div>
+          <div class="tier-desc" id="gtdBoxText">Waiting for wallet check...</div>
+        </div>
+        <div class="tier-box" id="fcfsBox">
+          <div class="tier-title">FCFS Box (First-Come, First-Served)</div>
+          <div class="tier-desc" id="fcfsBoxText">Waiting for wallet check...</div>
+        </div>
+      </div>
     </section>
 
     <section class="card" id="cmSection">
@@ -345,7 +369,7 @@
       PROJECT_URL: "https://x.com/MaskHood_",
       X_HANDLE: "MaskHood_",
       TARGET_POST_URL: "https://x.com/MaskHood_/status/2137978765515108371?M5=Psw2LDxuNFYFGg1CFt4&s=20",
-      TOTAL_SUPPLY: "1,222",
+      TOTAL_SUPPLY: "1,331",
       MINT_DATE: "TBA",
       OPENSEA_URL: "",
       APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx7X8FON-xt0GHSvFSbSYe86pAuZVkSrcsm_ypG1IEbjhrzenRnPPrOKKmwVenG1QSMkQ/exec",
@@ -411,12 +435,16 @@
       status.textContent = "Recording your GTD entry...";
 
       try {
+        const body = new URLSearchParams({
+          payload: JSON.stringify({ handle, repostUrl, wallet })
+        });
+
         await fetch(CONFIG.APPS_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ handle, repostUrl, wallet })
+          body
         });
+
         status.className = "status-msg ok";
         status.textContent = "GTD application submitted successfully.";
         e.target.reset();
@@ -430,9 +458,17 @@
       }
     });
 
+    function resetTierBoxes() {
+      document.getElementById("gtdBox").classList.remove("active");
+      document.getElementById("fcfsBox").classList.remove("active");
+      document.getElementById("gtdBoxText").textContent = "Not confirmed in GTD.";
+      document.getElementById("fcfsBoxText").textContent = "Not confirmed in FCFS.";
+    }
+
     async function verifyWallet() {
       const wallet = document.getElementById("checkInput").value.trim();
       const status = document.getElementById("checkStatus");
+      resetTierBoxes();
 
       if (!/^0x[a-fA-F0-9]{40}$/.test(wallet)) {
         status.className = "status-msg err";
@@ -441,17 +477,25 @@
       }
 
       status.className = "status-msg";
-      status.textContent = "Checking GTD registry...";
+      status.textContent = "Checking GTD & FCFS lists...";
 
       try {
         const res = await fetch(`${CONFIG.APPS_SCRIPT_URL}?wallet=${encodeURIComponent(wallet)}`);
         const data = await res.json();
-        if (data.found) {
+
+        if (data.found && data.tier === "GTD") {
+          document.getElementById("gtdBox").classList.add("active");
+          document.getElementById("gtdBoxText").textContent = "Confirmed: Your wallet is in GTD (Guaranteed).";
           status.className = "status-msg ok";
-          status.textContent = `Confirmed: ${data.tier}`;
+          status.textContent = "Confirmed: Granted / GTD Whitelisted.";
+        } else if (data.found && data.tier === "FCFS") {
+          document.getElementById("fcfsBox").classList.add("active");
+          document.getElementById("fcfsBoxText").textContent = "Confirmed: Your wallet is in FCFS (First-Come, First-Served).";
+          status.className = "status-msg ok";
+          status.textContent = "Confirmed: FCFS Whitelisted.";
         } else {
           status.className = "status-msg err";
-          status.textContent = data.message || "Wallet not found in the selected GTD list.";
+          status.textContent = data.message || "Wallet not found in GTD or FCFS lists.";
         }
       } catch (err) {
         status.className = "status-msg err";
