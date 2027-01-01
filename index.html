@@ -72,7 +72,7 @@
     .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(204, 255, 0, 0.6); }
     .btn-outline { background: rgba(255,255,255,0.03); color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
-    .btn-locked { opacity: 0.6; cursor: not-allowed; }
+    .btn-locked { opacity: 0.65; cursor: not-allowed; }
 
     .hero {
       display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
@@ -93,10 +93,10 @@
     .hero p { color: var(--muted); font-size: 16px; max-width: 540px; margin-bottom: 24px; }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
     .stat { padding: 14px; border-radius: 14px; background: rgba(5, 7, 4, 0.72); border: 1px solid rgba(204, 255, 0, 0.16); }
     .stat span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .stat strong { font-size: 19px; color: var(--lime); }
+    .stat strong { font-size: 17px; color: var(--lime); }
 
     .showcase {
       border-radius: 22px; overflow: hidden;
@@ -147,7 +147,16 @@
       padding: 18px; border-radius: 16px; background: var(--surface-2);
       border: 1px solid rgba(204,255,0,0.22); margin-bottom: 12px;
     }
-    .task-box p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .task-box p { color: var(--muted); font-size: 14px; margin-bottom: 12px; line-height: 1.55; }
+
+    .post-preview {
+      display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: start;
+      padding: 14px; border-radius: 14px; background: rgba(5, 7, 4, 0.75);
+      border: 1px solid rgba(204, 255, 0, 0.18); margin-bottom: 14px;
+    }
+    .post-preview img { width: 128px; height: 128px; object-fit: cover; border-radius: 10px; display: block; border: 1px solid rgba(204,255,0,0.25); }
+    .post-text { font-size: 13.5px; color: var(--text); white-space: pre-line; line-height: 1.5; }
+    .post-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
 
     .checker-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
     .checker-bar input { flex: 1; min-width: 240px; }
@@ -165,28 +174,40 @@
     .tier-title { font-family: 'Syne', sans-serif; font-size: 18px; color: var(--lime); margin-bottom: 6px; }
     .tier-desc { font-size: 13px; color: var(--muted); }
 
-    .cm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
-    .cm-btn {
+    .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+    .contact-btn {
       display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
       padding: 24px; border-radius: 20px; text-decoration: none;
       background: linear-gradient(145deg, rgba(204, 255, 0, 0.14), rgba(14, 19, 11, 0.92));
       border: 1.5px solid var(--lime); color: var(--text);
       box-shadow: 0 0 24px rgba(204, 255, 0, 0.16); transition: 0.2s ease;
+      font-family: inherit; text-align: left; cursor: pointer;
     }
-    .cm-btn:hover { transform: translateY(-3px); box-shadow: 0 0 36px rgba(204, 255, 0, 0.42); }
-    .cm-role { font-size: 12px; font-weight: 700; color: var(--lime); text-transform: uppercase; letter-spacing: 0.08em; }
-    .cm-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
-    .cm-cta { font-size: 13px; color: var(--muted); }
+    .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 0 36px rgba(204, 255, 0, 0.42); }
+    .contact-btn.locked {
+      opacity: 0.72; cursor: not-allowed;
+      background: rgba(14, 19, 11, 0.75); border-color: rgba(204, 255, 0, 0.28);
+      box-shadow: none;
+    }
+    .contact-btn.locked:hover { transform: none; box-shadow: none; }
+    .contact-role { font-size: 12px; font-weight: 700; color: var(--lime); text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; }
+    .contact-cta { font-size: 13px; color: var(--muted); }
 
     .status-msg { margin-top: 14px; font-size: 14px; font-weight: 600; }
     .ok { color: var(--lime); }
     .err { color: var(--danger); }
 
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 820px) {
-      .hero, .cm-grid, .thesis-grid, .tier-boxes { grid-template-columns: 1fr; }
+      .hero, .contact-grid, .thesis-grid, .tier-boxes { grid-template-columns: 1fr; }
       .thesis-box.featured { grid-column: auto; }
       .hero { padding: 26px 20px; }
       .stepper { grid-template-columns: 1fr; }
+      .post-preview { grid-template-columns: 1fr; }
+      .post-preview img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
     }
   </style>
 </head>
@@ -201,28 +222,29 @@
       <div class="nav-actions">
         <a id="openseaBtn" class="btn btn-outline btn-locked" href="#" target="_blank" rel="noopener">OpenSea: Coming Soon</a>
         <a class="btn btn-outline" href="#utilitySection">Why Mint</a>
-        <a class="btn btn-outline" href="#cmSection">Collab Managers</a>
+        <a class="btn btn-outline" href="#contactSection">Contact With</a>
         <button class="btn btn-lime" onclick="openGtdPortal()">Join For GTD</button>
       </div>
     </nav>
 
     <section class="hero" id="heroSection">
       <div>
-        <div class="tag">GUARANTEED &amp; FCFS WHITELIST PORTAL</div>
+        <div class="tag">FREE MINT • GTD &amp; FCFS WHITELIST PORTAL</div>
         <h1>UNMASK THE <span class="accent">HOOD</span>.<br />CLAIM YOUR GTD.</h1>
         <p>
-          An exclusive 1,331-supply 3D mask collection built as a sovereign wallet identity, a gateway to high-tier collabs and giveaways, and the required pass for our upcoming Robinhood-network physical mask marketplace.
+          MASK HOOD — THE WORLD OF MASKS. A bold 3D mask universe (1,331 supply) launching as a <strong>Free Mint</strong> on the <strong>Robinhood</strong> chain via <strong>OpenSea</strong>.
         </p>
         <div class="cta-row">
           <button class="btn btn-lime" onclick="openGtdPortal()">Join Now</button>
           <a class="btn btn-outline" href="#utilitySection">Why Mint &amp; Hold</a>
           <a class="btn btn-outline" href="#checkerCard">Check Wallet</a>
-          <a class="btn btn-outline" href="#cmSection">Contact CM</a>
+          <a class="btn btn-outline" href="#contactSection">Contact With</a>
         </div>
         <div class="stats">
           <div class="stat"><span>Total Supply</span><strong id="supplyStat">1,331</strong></div>
           <div class="stat"><span>Mint Date</span><strong id="mintDateStat">TBA</strong></div>
-          <div class="stat"><span>Allocation</span><strong>GTD / FCFS</strong></div>
+          <div class="stat"><span>Chain</span><strong id="chainStat">Robinhood</strong></div>
+          <div class="stat"><span>Platform / Price</span><strong id="platformPriceStat">OpenSea • Free Mint</strong></div>
         </div>
       </div>
 
@@ -230,7 +252,7 @@
         <img src="promo.jpg" alt="Mask Hood Pre-Reveal Artwork" onerror="this.style.opacity='0.25'" />
         <div class="showcase-foot">
           <span>PRE-REVEAL EDITION</span>
-          <span class="pill">ROBINHOOD THEME</span>
+          <span class="pill">FREE MINT • ROBINHOOD</span>
         </div>
       </div>
     </section>
@@ -292,7 +314,7 @@
         <div class="field">
           <label>Step 1 — Follow Official X &amp; Enter Username</label>
           <div style="margin-bottom:10px;">
-            <a id="followLink" class="btn btn-outline" href="#" target="_blank" rel="noopener" onclick="markStep(1)">Follow @MaskHood_ on X</a>
+            <a id="followLink" class="btn btn-outline" href="https://x.com/MaskHood_" target="_blank" rel="noopener" onclick="markStep(1)">Follow @MaskHood_ on X</a>
           </div>
           <input type="text" id="xUsername" placeholder="@yourhandle" required oninput="markStep(1)" />
         </div>
@@ -306,6 +328,23 @@
             <a id="targetPostBtn" class="btn btn-lime" href="#" target="_blank" rel="noopener" onclick="markStep(2)">Open Target Post on X</a>
           </div>
           <input type="url" id="repostUrl" placeholder="Paste your retweet or tagged reply link (https://x.com/.../status/...)" required oninput="markStep(2)" />
+        </div>
+
+        <div class="field">
+          <label>Optional Task — Post Now to Increase Your Winning Chance</label>
+          <div class="task-box">
+            <p>
+              No link submission required. Click <strong>Post Now</strong> to open X with the ready short post—post it to increase your winning chance.
+            </p>
+            <div class="post-preview">
+              <img src="promo.jpg" alt="Mask Hood Promo Image" onerror="this.style.opacity='0.25'" />
+              <div>
+                <div class="post-text" id="readyPostText"></div>
+                <div class="post-note">Note: X compose links pre-fill the text automatically; attach the promo image from the preview before publishing.</div>
+              </div>
+            </div>
+            <a id="postNowBtn" class="btn btn-lime" href="#" target="_blank" rel="noopener">Post Now</a>
+          </div>
         </div>
 
         <div class="field">
@@ -342,23 +381,23 @@
       </div>
     </section>
 
-    <section class="card" id="cmSection">
-      <div class="tag" style="margin-bottom:10px;">PARTNERSHIPS &amp; COLLABS</div>
-      <h2>Contact With CM (Collab Managers)</h2>
+    <section class="card" id="contactSection">
+      <div class="tag" style="margin-bottom:10px;">OFFICIAL CHANNELS</div>
+      <h2>Contact With</h2>
       <p style="color:var(--muted); margin-top:6px;">
-        Looking to collaborate with Mask Hood? Reach out directly to either of our official Collab Managers on X.
+        Connect with our official X account below. Discord is coming soon and will be updated here once live.
       </p>
-      <div class="cm-grid">
-        <a id="cm1Link" class="cm-btn" href="https://x.com/Jennifer_Verse" target="_blank" rel="noopener">
-          <span class="cm-role">Collab Manager 01</span>
-          <span class="cm-name" id="cm1Name">@Jennifer_Verse</span>
-          <span class="cm-cta">Open X Profile &rarr;</span>
+      <div class="contact-grid">
+        <a id="officialXLink" class="contact-btn" href="https://x.com/MaskHood_" target="_blank" rel="noopener">
+          <span class="contact-role">Official X</span>
+          <span class="contact-name">@MaskHood_</span>
+          <span class="contact-cta">Open Official X &rarr;</span>
         </a>
-        <a id="cm2Link" class="cm-btn" href="https://x.com/RinOnChainn" target="_blank" rel="noopener">
-          <span class="cm-role">Collab Manager 02</span>
-          <span class="cm-name" id="cm2Name">@RinOnChainn</span>
-          <span class="cm-cta">Open X Profile &rarr;</span>
-        </a>
+        <button class="contact-btn locked" type="button" disabled aria-disabled="true">
+          <span class="contact-role">Discord</span>
+          <span class="contact-name">Coming Soon</span>
+          <span class="contact-cta">Server link will be updated soon</span>
+        </button>
       </div>
     </section>
   </div>
@@ -371,23 +410,27 @@
       TARGET_POST_URL: "https://x.com/MaskHood_/status/2137978765515108371?M5=Psw2LDxuNFYFGg1CFt4&s=20",
       TOTAL_SUPPLY: "1,331",
       MINT_DATE: "TBA",
+      CHAIN_NAME: "Robinhood",
+      PLATFORM_NAME: "OpenSea",
+      MINT_PRICE: "Free Mint",
       OPENSEA_URL: "",
+      DISCORD_URL: "",
       APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx7X8FON-xt0GHSvFSbSYe86pAuZVkSrcsm_ypG1IEbjhrzenRnPPrOKKmwVenG1QSMkQ/exec",
-      CM_1_NAME: "@Jennifer_Verse",
-      CM_1_URL: "https://x.com/Jennifer_Verse",
-      CM_2_NAME: "@RinOnChainn",
-      CM_2_URL: "https://x.com/RinOnChainn"
+      READY_POST_TEXT: "MASK HOOD — @MaskHood_\n1,331 supply • Free Mint on Robinhood chain via OpenSea."
     };
 
     document.getElementById("supplyStat").textContent = CONFIG.TOTAL_SUPPLY;
     document.getElementById("mintDateStat").textContent = CONFIG.MINT_DATE;
+    document.getElementById("chainStat").textContent = CONFIG.CHAIN_NAME;
+    document.getElementById("platformPriceStat").textContent = `${CONFIG.PLATFORM_NAME} • ${CONFIG.MINT_PRICE}`;
+
     document.getElementById("followLink").href = CONFIG.PROJECT_URL;
     document.getElementById("targetPostBtn").href = CONFIG.TARGET_POST_URL;
+    document.getElementById("officialXLink").href = CONFIG.PROJECT_URL;
 
-    document.getElementById("cm1Name").textContent = CONFIG.CM_1_NAME;
-    document.getElementById("cm1Link").href = CONFIG.CM_1_URL;
-    document.getElementById("cm2Name").textContent = CONFIG.CM_2_NAME;
-    document.getElementById("cm2Link").href = CONFIG.CM_2_URL;
+    document.getElementById("readyPostText").textContent = CONFIG.READY_POST_TEXT;
+    const intentUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(CONFIG.READY_POST_TEXT)}`;
+    document.getElementById("postNowBtn").href = intentUrl;
 
     const osBtn = document.getElementById("openseaBtn");
     if (CONFIG.OPENSEA_URL) {
